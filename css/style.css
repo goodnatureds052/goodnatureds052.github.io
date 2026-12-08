@@ -1003,19 +1003,9 @@ figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
 .p-partners-listings .sec-head{margin-bottom:16px}
 .p-partners-ext{margin:0;padding:0;list-style:none}
 .p-partners-ext a{display:inline-block;padding:10px 0;font-weight:700;line-height:1.6}
-@media (min-width:768px){
-  /* md の3列はカードが狭いので、番号が折れずに入る大きさに */
-  .p-partners-tels .card{padding:24px 20px}
-  .p-partners-tel-num{font-size:22px}
-  /* 22px だと押せる高さが39pxになるので、余白を足して44px以上に（負の margin で位置は変えない） */
-  .p-partners-tel-num a{margin:-3px 0;padding:7px 0}
-}
-@media (min-width:1024px){
-  .p-partners-tels .card{padding:28px}
-  .p-partners-tel-num{font-size:26px}
-}
-/* 印刷：連絡先は3列、要点とできる配慮は2列（A4で枚数を減らし、そのまま渡せるように） */
+/* 連絡先カードは2枚（080・FAX）。2列でもカードが広いので、番号は全幅で26pxのまま（2026-12-08 052を外した） */
+/* 印刷：連絡先は2列、要点とできる配慮も2列（A4で枚数を減らし、そのまま渡せるように） */
 @media print{
-  .p-partners-tels{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .p-partners-tels{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
   .p-partners-points,.p-partners-care{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 }
