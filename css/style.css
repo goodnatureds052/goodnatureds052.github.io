@@ -1,0 +1,1021 @@
+:root{
+  color-scheme: light;
+  /* 地と面 */
+  --bg:#FAF6EF;          /* 生成り：全ページの地。真っ白は使わない */
+  --card:#FFFDF9;        /* カード・パネルの面 */
+  --beige:#F5EFE6;       /* 信用の帯・表の項目名・FAQの帯 */
+  /* 文字 */
+  --ink:#3A2B24;         /* 本文・見出し（生成りで12.57:1） */
+  --ink-sub:#5B4A40;     /* 補足・説明・表の項目名（生成りで7.8:1） */
+  --line:#E6DDD2;        /* 罫線・区切り 1px */
+  /* 朱（ロゴの色） */
+  --shu:#DD664B;         /* 飾りだけ（ロゴ・点・アイコンの線）。文字色に使わない（3.21:1） */
+  --shu-deep:#B9472E;    /* 電話ボタンの塗り・文字リンク・大事な数字（白文字5.25:1／生成り4.87:1） */
+  --shu-deeper:#A13C26;  /* 押したとき・淡い朱と淡いテラコッタの上の文字（6.58:1／5.31:1／5.04:1） */
+  --shu-pale:#F6E3DB;    /* 淡い朱：マーカー・見学パネル・工賃の例 */
+  /* テラコッタ */
+  --terra:#CE7D5F;       /* 点線の特別枠の線（飾りだけ） */
+  --terra-pale:#F3DDD2;  /* 人のことの帯・色ブロック */
+  /* 森の緑 */
+  --mori:#4E5820;        /* 小見出し・タグ・線のボタン・フォーカスの輪（生成りで7.11:1） */
+  --mori-pale:#EDF0E3;   /* 淡い緑：不安カードの帯・関係機関の帯・色ブロック */
+  /* テラゾーのかけら（飾りの小さなSVGだけ） */
+  --fleck-gold:#C9A04A;
+  --fleck-teal:#4C675A;
+  /* フッター */
+  --foot-bg:#3A2B24;
+  --foot-ink:#FAF6EF;    /* 12.57:1 */
+  --foot-sub:#E6DDD2;    /* 10.08:1 */
+  /* 書体 */
+  --font-body:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+  --font-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  /* 角丸・影 */
+  --r-photo:16px;        /* 768px以上は24px */
+  --r-card:20px;
+  --r-panel:24px;        /* 768px以上は32px */
+  --r-pill:999px;
+  --shadow:0 6px 20px rgba(58,43,36,.08);
+  --shadow-badge:0 6px 20px rgba(58,43,36,.10);
+  --shadow-tel:0 6px 16px rgba(185,71,46,.25);
+}
+@media (min-width:768px){ :root{ --r-photo:24px; --r-panel:32px; } }
+
+/* =====================================================================
+   good natured's（就労継続支援B型）全ページ共通のCSS
+   - 設計書 _work/spec_final.md の 5〜10章・22章のとおり
+   - スマホから先に書き、min-width だけで広げる（768 / 1024 / 1180）
+   - 古いスマホで崩れる書き方は使わない（7章）：clamp()・aspect-ratio・inset・
+     :is()/:where()/:has()・入れ子・@layer・フレックスの gap・論理プロパティ・
+     dvh/svh・backdrop-filter など。すき間はグリッドの grid-gap か margin
+   - 部品の使い方（クラス名とHTMLの例）は _work/class_contract.md
+   - 並び：1 基本 → 2 枠と余白 → 3 見出し・文 → 4 ヘッダー・メニュー・固定バー →
+     5 下層ページの頭 → 6 ボタン・リンク → 7 面（帯・パネル・カード）→ 8 写真 →
+     9 リスト・ラベル → 10 表 → 11 よくある質問 → 12 ステップ・タイムライン →
+     13 工賃 → 14 下層の部品 → 15 次に読む → 16 見学の案内 → 17 フッター →
+     18 トップ → 19 404 → 20 動き → 21 印刷 → ページ別の追記の目印（いちばん最後）
+   ===================================================================== */
+
+
+/* ---------- 1. 基本 ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* line-break:strict＝小さい「ゃ・っ」や「ー」「〜」を行の頭に置かない（効かない端末では無視されるだけ） */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.85;letter-spacing:.03em;word-wrap:break-word;overflow-wrap:break-word;line-break:strict}
+[hidden]{display:none !important}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding-left:1.5em}
+p + p{margin-top:1em}
+img{max-width:100%;height:auto;border:0;vertical-align:middle}
+svg{vertical-align:middle}
+svg:not(:root){overflow:hidden}
+a{color:var(--shu-deep);text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--shu-deeper)}
+/* メールアドレスは長いので、狭い画面では途中でも折り返す（はみ出さないように） */
+a[href^="mailto:"]{word-wrap:break-word;overflow-wrap:anywhere}
+button{margin:0;font-family:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit;color:inherit}
+table{border-collapse:collapse;border-spacing:0}
+b,strong{font-weight:700}
+/* フォーカスの輪（7章）。2つ目は古い端末では無視され、輪が出たままになる＝安全側 */
+a:focus,button:focus,summary:focus{outline:3px solid var(--mori);outline-offset:2px}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;top:-200px;left:8px;z-index:100;padding:12px 18px;border-radius:12px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-weight:700;text-decoration:underline}
+.skip-link:focus{top:8px}
+.ib{display:inline-block;max-width:100%}
+.nw{white-space:nowrap}
+/* 文の中の電話番号（class なしの tel: リンク）は、ハイフンの後で折り返さない */
+a[href^="tel:"]:not([class]){white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+.icon{display:inline-block;flex-shrink:0;vertical-align:middle}
+
+
+/* ---------- 2. 枠と余白（6-3） ---------- */
+.wrap{max-width:1184px;margin:0 auto;padding:0 20px}
+.narrow{max-width:720px}
+.sec{padding:64px 0}
+.sec + .sec{padding-top:0}
+.band{padding:64px 0}
+.band--mori{background:var(--mori-pale)}
+.band--terra{background:var(--terra-pale)}
+.band--beige{background:var(--beige)}
+.waved{position:relative}
+.wave{display:block;width:100%;height:24px;margin:-1px 0}
+/* ページ内リンクとフォーカスの移動で、固定のヘッダー（56/76px）と下のバー（64px）の裏に隠さない。
+   節は頭をヘッダーの下にぴったり付ける（前の帯の色が線で残らない）。上の余白0の .sec + .sec だけ見出しの上を空ける */
+html{scroll-padding-top:64px;scroll-padding-bottom:72px}
+main section[id]{scroll-margin-top:-8px}
+.sec + .sec[id]{scroll-margin-top:24px}
+.sec-more{margin-top:32px}
+@media (min-width:768px){
+  html{scroll-padding-top:84px;scroll-padding-bottom:8px}
+  .wrap{padding:0 32px}
+  .sec,.band{padding:80px 0}
+  .wave{height:40px}
+  .sec + .sec[id]{scroll-margin-top:32px}
+}
+@media (min-width:1024px){
+  .sec,.band{padding:96px 0}
+  .sec-more{margin-top:40px}
+}
+
+
+/* ---------- 3. 見出し・文（6-2） ---------- */
+h1,h2,h3{font-family:var(--font-display);font-weight:700;color:var(--ink);font-feature-settings:"palt"}
+h2{font-size:23px;line-height:1.5;letter-spacing:.04em}
+h3{font-size:18px;line-height:1.6;letter-spacing:.03em}
+.sec-head{margin-bottom:32px}
+.sec-head h2{margin-top:8px}
+.sec-lead{margin-top:16px;max-width:38em}
+/* 段落の最後の行に1〜2字だけ落ちるのを防ぐ（効かない端末では今のまま。.ib・.nw の区切りは守られる） */
+p{text-wrap:pretty}
+.sec-head--center{text-align:center}
+.sec-head--center .sec-lead{margin-left:auto;margin-right:auto}
+.eyebrow{font-size:13px;font-weight:700;line-height:1.6;letter-spacing:.08em;color:var(--mori)}
+.flecks{display:inline-block;margin:-3px 8px 0 0;vertical-align:middle}
+.prose > * + *{margin-top:16px}
+.prose > h3{margin-top:32px}
+.prose > h3 + *{margin-top:12px}
+.prose p,.prose li{max-width:38em}
+.prose li + li{margin-top:4px}
+.note{font-size:13px;line-height:1.7;color:var(--ink-sub)}
+.closing{max-width:38em;font-family:var(--font-display);font-size:18px;font-weight:500;line-height:1.9;letter-spacing:.04em}
+.closing--center{margin-left:auto;margin-right:auto;text-align:center}
+.updated{margin-top:12px;font-size:14px;color:var(--ink-sub);text-align:right}
+@media (min-width:768px){
+  body{font-size:17px;line-height:1.9}
+  h2{font-size:27px}
+  h3{font-size:19px}
+  .eyebrow{font-size:13px}
+  .note{font-size:14px}
+}
+@media (min-width:1024px){
+  h2{font-size:30px}
+  h3{font-size:21px}
+  .sec-head{margin-bottom:48px}
+}
+
+
+/* ---------- 4. ヘッダー（8-2・試作で確かめたCSS） ---------- */
+.site-header{position:-webkit-sticky;position:sticky;top:0;z-index:50;height:56px;background:var(--bg)}
+.site-header.is-scrolled{box-shadow:0 2px 12px rgba(58,43,36,.08)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:100%}
+.logo{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.logo img{width:auto;height:30px}
+/* ロゴ横はいつも2行（8-2）。行の中では折り返さない。320〜359pxは左の間を6pxに詰めて電話の丸と重ねない */
+.logo-label{margin-left:6px;padding-left:6px;border-left:1px solid var(--line);font-size:11px;font-weight:700;line-height:1.4;color:var(--mori);white-space:nowrap}
+.gnav,.hd-tel{display:none}
+.hd-btns{display:flex}
+.hd-btns .circle{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:8px;border:0;border-radius:50%;cursor:pointer}
+.hd-btns .hd-call{background:var(--shu-deep);color:#fff}
+.hd-btns .menu-btn{background:var(--mori-pale);color:var(--mori)}
+.hd-btns .circle svg{width:22px;height:22px}
+.menu-btn .i-close{display:none}
+.menu-open .menu-btn .i-menu{display:none}
+.menu-open .menu-btn .i-close{display:block}
+.no-js .menu-btn{display:none}
+@media (min-width:360px){
+  .logo-label{margin-left:8px;padding-left:8px}
+}
+@media (min-width:768px){
+  .site-header{height:76px}
+  .logo img{height:40px}
+  .logo-label{margin-left:12px;padding-left:12px;font-size:13px}
+  .hd-tel{display:block;margin-left:auto;padding:6px 22px 8px;border-radius:999px;background:var(--shu-deep);color:#fff;text-align:center;text-decoration:none;line-height:1.25}
+  .hd-tel small{display:block;font-size:13px;font-weight:700;letter-spacing:.08em}
+  .hd-tel b{font-size:19px;letter-spacing:.04em}
+  .hd-tel:hover{background:var(--shu-deeper);color:#fff}
+  .hd-btns .hd-call{display:none}
+}
+@media (min-width:1180px){
+  .gnav{display:flex;margin-left:auto;margin-right:28px}
+  .gnav a{margin-left:24px;padding:8px 0;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none}
+  .gnav a:hover{color:var(--shu-deep)}
+  .gnav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--shu-deep);text-decoration-thickness:2px;text-underline-offset:6px}
+  .hd-btns{display:none}
+  .hd-tel{margin-left:0}
+}
+
+/* メニュー（8-3・1179px以下） */
+.site-menu{position:fixed;top:56px;left:0;right:0;bottom:0;z-index:70;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 20px 40px;background:var(--bg)}
+.site-menu nav,.site-menu .btn-tel,.menu-note{max-width:560px;margin-left:auto;margin-right:auto}
+.site-menu ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.site-menu li a{display:flex;align-items:center;min-height:56px;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);font-size:20px;font-weight:700;line-height:1.5;text-decoration:none}
+.site-menu li a:hover{color:var(--shu-deep)}
+.site-menu li a[aria-current="page"]{color:var(--shu-deep);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.site-menu .btn-tel{margin-top:28px}
+.menu-note{margin-top:16px;font-size:14px;line-height:1.8;color:var(--ink-sub)}
+.menu-open{overflow:hidden}
+.menu-open .sp-bar{display:none}
+@media (min-width:768px){
+  .site-menu{top:76px;padding:32px 32px 48px}
+}
+@media (min-width:1180px){
+  .site-menu{display:none !important}
+}
+
+/* スマホの固定バー（8-4・767px以下） */
+.sp-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;height:64px;box-shadow:0 -4px 14px rgba(58,43,36,.12);padding-bottom:env(safe-area-inset-bottom);background:var(--card)}
+.sp-bar a{display:flex;align-items:center;justify-content:center;font-weight:700;line-height:1.3;text-align:center;text-decoration:none}
+.sp-bar-tel{width:62%;background:var(--shu-deep);color:#fff;font-size:16px}
+.sp-bar-tel svg{margin-right:8px}
+.sp-bar-tel small{display:block;font-size:13px;letter-spacing:.05em}
+.sp-bar-visit{width:38%;border-top:1px solid var(--line);color:var(--ink);font-size:14px}
+.sp-bar-tel:hover{background:var(--shu-deeper);color:#fff}
+.sp-bar-visit:hover{color:var(--shu-deep)}
+body{padding-bottom:64px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+@media (min-width:768px){ .sp-bar{display:none} body{padding-bottom:0} }
+
+
+/* ---------- 5. 下層ページの頭（8-5） ---------- */
+.page-top--partners{background:var(--mori-pale)}
+.breadcrumb{padding-top:4px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
+.breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;margin:0;padding:0;list-style:none}
+.breadcrumb li+li::before{content:"\FF1E";margin:0 8px}
+.breadcrumb a{display:inline-block;min-width:44px;padding:12px 0;color:var(--ink-sub)}
+.breadcrumb a:hover{color:var(--ink)}
+.breadcrumb [aria-current="page"]{padding:12px 0}
+.page-head{padding:24px 0 40px}
+.page-head .eyebrow{margin-bottom:8px}
+.page-head h1{font-size:25px;line-height:1.45;letter-spacing:.04em}
+.page-lead{margin-top:16px;max-width:38em}
+.page-head-actions{margin-top:20px}
+.page-head-photo{display:none}
+.toc{margin-top:24px}
+.toc ul{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.toc li{margin:0 8px 8px 0}
+.toc a{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font-size:14px;font-weight:700;line-height:1.4;text-decoration:none}
+.toc a::after{content:"";display:inline-block;flex-shrink:0;width:12px;height:12px;margin-left:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B4A40' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M5 13l7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:12px 12px}
+.toc a:hover{border-color:var(--mori);color:var(--mori)}
+.toc-row .btn-line{margin-top:8px}
+.page-top + .sec{padding-top:24px}
+.page-top--partners + .sec{padding-top:56px}
+@media (min-width:768px){
+  .page-head{padding:40px 0 56px}
+  .page-head h1{font-size:30px}
+  .page-head-row{display:grid;grid-template-columns:minmax(0,1fr) 40%;grid-column-gap:32px;align-items:center}
+  .page-head-photo{display:block}
+  .page-head-photo img{display:block;width:100%;height:auto;border-radius:var(--r-photo)}
+  .toc-row{display:flex;align-items:flex-start;justify-content:space-between}
+  .toc-row .toc{flex:1 1 auto;min-width:0}
+  .toc-row .btn-line{flex:0 0 auto;margin:24px 0 0 16px}
+  .page-top--partners + .sec{padding-top:72px}
+}
+@media (min-width:1024px){
+  .page-head h1{font-size:34px}
+  .page-head-row{grid-template-columns:minmax(0,1fr) 440px;grid-column-gap:48px}
+}
+
+
+/* ---------- 6. ボタンとリンク（8-8） ---------- */
+/* 朱の塗りは電話のボタンだけ */
+.btn-tel{display:inline-block;min-height:56px;padding:8px 24px 10px;border-radius:var(--r-pill);background:var(--shu-deep);color:#fff;box-shadow:var(--shadow-tel);font-size:17px;font-weight:700;line-height:1.35;letter-spacing:.04em;text-align:center;text-decoration:none}
+.btn-tel small{display:block;font-size:13px;font-weight:700;letter-spacing:.08em}
+.btn-tel b{font-size:20px;letter-spacing:.05em}
+.btn-tel:hover,.btn-tel:active{background:var(--shu-deeper);color:#fff}
+.btn-tel--block{display:block}
+.btn-tel--big{display:block;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;grid-column-gap:14px;width:100%;min-height:72px;padding:10px 24px 12px}
+.btn-tel--big svg{grid-column:1;grid-row:1 / 3;width:30px;height:30px}
+.btn-tel--big small{grid-column:2;grid-row:1;font-size:13px;text-align:left}
+.btn-tel--big b{grid-column:2;grid-row:2;font-size:20px;line-height:1.2;text-align:left;white-space:nowrap}
+/* 線のボタン（森の緑） */
+.btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:2px solid var(--mori);border-radius:var(--r-pill);background:transparent;color:var(--mori);font-family:var(--font-body);font-size:15px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer}
+.btn-line:hover{background:var(--mori-pale);color:var(--mori)}
+.btn-line svg{margin-right:8px}
+/* 文字リンク（末尾の「 →」はHTMLの文に入っている）。押せる高さを44pxにする上下10pxは、同じ幅の負の margin で打ち消して位置を変えない */
+.link-arrow{display:inline-block;margin:-10px 0;padding:10px 0;color:var(--shu-deep);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.link-arrow:hover{color:var(--shu-deeper)}
+/* 淡い朱・淡いテラコッタの上の文字リンクは #A13C26（5-1） */
+.band--terra a:not(.btn-tel),.visit-panel a:not(.btn-tel),.wage-ex a{color:var(--shu-deeper)}
+/* 外部リンクのアイコン */
+.ext-icon{display:inline-block;width:16px;height:16px;margin:0 0 0 4px;vertical-align:-2px}
+/* 大きい電話ボタンの番号：360px未満（320pxなど）は20pxにして1行に収める */
+@media (min-width:360px){
+  .btn-tel--big b{font-size:26px}
+}
+@media (min-width:768px){
+  .btn-tel--big{max-width:420px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn-tel,.hd-tel,.btn-line{transition:background-color .15s ease-out,-webkit-transform .15s ease-out;transition:background-color .15s ease-out,transform .15s ease-out}
+  .btn-tel:hover,.hd-tel:hover,.btn-line:hover{-webkit-transform:translateY(-2px);transform:translateY(-2px)}
+}
+
+
+/* ---------- 7. 帯・パネル・カード（8-9） ---------- */
+.panel{padding:20px;border-radius:var(--r-panel);background:var(--card);box-shadow:var(--shadow)}
+.card{padding:20px;border-radius:var(--r-card);background:var(--card);box-shadow:var(--shadow)}
+.card > h3 + *{margin-top:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);grid-gap:16px;margin:0;padding:0;list-style:none}
+@media (min-width:768px){
+  .panel{padding:40px}
+  .card{padding:28px}
+  .grid{grid-gap:24px}
+  .grid--2,.grid--3,.grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid--3-md{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  .grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+
+/* ---------- 8. 写真（8-10）：文字を重ねない・暗くしない ---------- */
+figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
+/* 色ブロック：写真の後ろに同じ角丸の面を右下へずらす（淡い緑と淡いテラコッタを交互に） */
+.photo-frame{position:relative;margin:0 10px 10px 0}
+.photo-frame::before{content:"";position:absolute;top:10px;left:10px;right:-10px;bottom:-10px;border-radius:var(--r-photo);background:var(--mori-pale)}
+.photo-frame img{position:relative;display:block;width:100%;height:auto;border-radius:var(--r-photo)}
+.photo-frame--terra::before{background:var(--terra-pale)}
+.photo-frame--left{margin:0 0 10px 10px}
+.photo-frame--left::before{left:-10px;right:10px}
+/* 色ブロックの無い角丸の写真 */
+.photo{display:block;width:100%;height:auto;border-radius:var(--r-photo)}
+/* 正方形の切り抜き（aspect-ratio は使わない） */
+.ph-sq{position:relative;height:0;padding-top:100%;overflow:hidden;border-radius:20px}
+.ph-sq img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.op-50-86{object-position:50% 86%}
+.op-55-50{object-position:55% 50%}
+.op-50-30{object-position:50% 30%}
+.op-60-50{object-position:60% 50%}
+@media (min-width:768px){
+  figcaption{font-size:14px}
+  .photo-frame{margin:0 14px 14px 0}
+  .photo-frame::before{top:14px;left:14px;right:-14px;bottom:-14px}
+  .photo-frame--left{margin:0 0 14px 14px}
+  .photo-frame--left::before{left:-14px;right:14px}
+}
+@media (min-width:1180px){
+  .photo-frame{margin:0 18px 18px 0}
+  .photo-frame::before{top:18px;left:18px;right:-18px;bottom:-18px}
+  .photo-frame--left{margin:0 0 18px 18px}
+  .photo-frame--left::before{left:-18px;right:18px}
+}
+
+
+/* ---------- 9. リスト・ラベル ---------- */
+.leaf-list,.check-list,.dot-list,.num-list{margin:0;padding:0;list-style:none}
+.leaf-list li,.check-list li{position:relative;padding-left:28px}
+.leaf-list li + li,.check-list li + li,.dot-list li + li{margin-top:8px}
+.leaf-list li::before,.check-list li::before{content:"";position:absolute;top:.4em;left:0;width:18px;height:18px;background-repeat:no-repeat;background-size:18px 18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.leaf-list li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E5820' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19c0-8 5-14 14-14 0 9-6 14-14 14z'/%3E%3Cpath d='M5 19l8-8'/%3E%3C/svg%3E")}
+.check-list li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E5820' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.dot-list li{position:relative;padding-left:20px}
+.dot-list li::before{content:"";position:absolute;top:.75em;left:4px;width:7px;height:7px;border-radius:50%;background:var(--ink-sub);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.num-list{counter-reset:gn-num}
+.num-list li{position:relative;min-height:30px;padding-left:42px;counter-increment:gn-num}
+.num-list li + li{margin-top:10px}
+.num-list li::before{content:counter(gn-num);position:absolute;top:0;left:0;width:30px;height:30px;border:2px solid var(--shu-deep);border-radius:50%;color:var(--shu-deep);font-family:var(--font-display);font-size:15px;font-weight:700;line-height:26px;text-align:center}
+/* 淡い朱の丸ラベル（文字 #A13C26） */
+.label-pill{display:inline-block;padding:4px 14px;border-radius:var(--r-pill);background:var(--shu-pale);color:var(--shu-deeper);font-size:13px;font-weight:700;line-height:1.6;letter-spacing:.04em}
+.label-pill--lg{padding:6px 18px;font-size:14px}
+/* 役割タグ（森の緑の1pxの線の丸ラベル） */
+/* 13px（10章）。字間と左右の余白を少し詰めて、375px幅の2列のカードでも「1階のカフェで使います」が1行に入る幅を保つ */
+.tag{display:inline-block;padding:1px 8px;border:1px solid var(--mori);border-radius:var(--r-pill);color:var(--mori);font-size:13px;font-weight:700;line-height:1.7;letter-spacing:.02em}
+
+
+/* ---------- 10. 表（8-12） ---------- */
+.tbl-wrap{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th,.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-wrap:break-word;overflow-wrap:break-word}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
+.tbl thead tr:last-child th{border-bottom:1px solid var(--line)}
+.tbl .break-all{word-break:break-all}
+/* 定義表（事業所情報・事業所概要・会社概要・支援の体制）：各行 <th scope="row"> */
+/* 項目名（14px）は中身（16px）より1行目の文字の下端が4px上に出るので、上の余白を4px足してそろえる（vertical-align:baseline は、中身の1行目が2行に折れた .ib のとき項目名が下にずれるので使わない） */
+.tbl--def th{width:36%;padding-top:16px;padding-left:12px;padding-right:12px;background:var(--beige);color:var(--ink-sub);font-size:14px;font-weight:700;line-height:1.7}
+.tbl--def td{font-size:16px;line-height:1.8}
+/* 工賃の表：<th scope="col">（その月に通った日数／時給） */
+.tbl--wage thead th{padding-top:10px;padding-bottom:10px;background:var(--beige);color:var(--ink-sub);font-size:14px;font-weight:700;line-height:1.6}
+.tbl--wage td{font-variant-numeric:tabular-nums;line-height:1.6}
+.tbl--wage td + td{font-family:var(--font-display);font-weight:700}
+.tbl--wage .is-top td + td{color:var(--shu-deep)}
+@media (min-width:768px){
+  .tbl th,.tbl td{padding:14px 20px}
+  .tbl--def th{width:32%;padding-top:18px}
+}
+
+
+/* ---------- 11. よくある質問の開け閉め（8-13） ---------- */
+.faq-list{max-width:880px}
+.faq-item{border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.faq-item + .faq-item{margin-top:12px}
+.faq-item summary{position:relative;display:block;min-height:56px;padding:18px 56px 18px 20px;list-style:none;cursor:pointer;border-radius:16px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"";position:absolute;top:50%;right:18px;width:24px;height:24px;margin-top:-12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E5820' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:24px 24px;-webkit-transition:-webkit-transform .2s ease-out;transition:transform .2s ease-out}
+.faq-item[open] summary::after{-webkit-transform:rotate(45deg);transform:rotate(45deg)}
+.faq-q{position:relative;padding-left:40px;font-size:17px;line-height:1.65}
+.faq-q::before{content:"Q";position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--shu-pale);color:var(--shu-deeper);font-family:var(--font-display);font-size:15px;font-weight:700;line-height:28px;text-align:center;letter-spacing:0}
+.faq-a{margin:0 20px;padding:16px 0 20px;border-top:1px solid var(--line);font-size:16px;line-height:1.85}
+.faq-a > *{max-width:38em}
+.faq-a > * + *{margin-top:12px}
+.faq-a ul{padding-left:1.4em}
+.faq-a li + li{margin-top:4px}
+.faq-a .note{margin-top:12px}
+@media (min-width:768px){
+  .faq-q{font-size:18px}
+  .faq-a{margin:0 24px 0 60px}
+}
+
+
+/* ---------- 12. ステップとタイムライン（8-14） ---------- */
+/* トップ・6段：基本は縦（番号の丸の下を点線でつなぐ）→ md 3列×2段 → xl 6列 */
+.steps{margin:0;padding:0;list-style:none}
+.step{position:relative;padding:0 0 28px 60px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;top:46px;bottom:6px;left:19px;border-left:2px dotted var(--line)}
+.step:last-child::before{display:none}
+.step-num{position:absolute;top:0;left:0;display:block;width:40px;height:40px;border:2px solid var(--shu-deep);border-radius:50%;background:var(--card);color:var(--shu-deep);font-family:var(--font-display);font-size:18px;font-weight:700;line-height:36px;text-align:center;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step-title{padding-top:5px;font-size:17px;line-height:1.6}
+.step p{margin-top:4px;font-size:14px;line-height:1.75}
+/* /flow/：縦の番号リスト。md以上は左に段の名前・右に説明 */
+.flow-steps{margin:0;padding:0;list-style:none}
+.flow-step{position:relative;padding:0 0 32px 60px}
+.flow-step:last-child{padding-bottom:0}
+.flow-step::before{content:"";position:absolute;top:46px;bottom:6px;left:19px;border-left:2px dotted var(--line)}
+.flow-step:last-child::before{display:none}
+.flow-step-title{padding-top:5px;font-size:18px;line-height:1.6}
+.flow-step-body{margin-top:8px}
+.flow-step-body > p{max-width:38em}
+/* タイムライン：時刻＋点（作業＝朱・休憩＝淡い緑に森の緑の線）＋やること */
+.timeline{margin:0;padding:0;list-style:none}
+.timeline li{position:relative;min-height:30px;padding:0 0 16px 96px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;top:10px;left:74px;z-index:1;width:12px;height:12px;border-radius:50%;background:var(--shu);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.timeline li::after{content:"";position:absolute;top:20px;bottom:-12px;left:79px;width:2px;background:var(--line)}
+.timeline li:last-child::after{display:none}
+.timeline li.is-rest::before{border:2px solid var(--mori);background:var(--mori-pale)}
+.tl-time{position:absolute;top:0;left:0;width:64px;color:var(--shu-deep);font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.5;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tl-text{display:block;font-size:16px;line-height:1.9}
+@media (min-width:768px){
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:16px}
+  .step{padding:20px;border-radius:var(--r-card);background:var(--card);box-shadow:var(--shadow)}
+  .step:last-child{padding-bottom:20px}
+  .step::before{display:none}
+  .step .step-num{position:static;margin-bottom:12px}
+  .step-title{padding-top:0}
+  .flow-step{display:grid;grid-template-columns:220px minmax(0,1fr);grid-column-gap:32px;padding-bottom:36px}
+  .flow-step-title{grid-column:1}
+  .flow-step-body{grid-column:2;margin-top:0;padding-top:4px}
+}
+@media (min-width:1024px){
+  .flow-step{grid-template-columns:260px minmax(0,1fr)}
+}
+/* 6列は xl から（1024〜1179 の6列は1枚が狭く、1行4〜6字で細切れになる。それまでは md の3列×2段） */
+@media (min-width:1180px){
+  .steps{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+
+/* ---------- 13. 工賃（トップ14-5・/work/ 共通） ---------- */
+/* 例の箱：淡い朱の面・大きな数字は #A13C26 */
+.wage-ex{margin-top:20px;padding:16px 20px 18px;border-radius:16px;background:var(--shu-pale)}
+.wage-ex-title{font-size:14px;font-weight:700;line-height:1.6;color:var(--ink)}
+.wage-ex-num{margin-top:2px;color:var(--shu-deeper);font-family:var(--font-display);font-size:28px;font-weight:700;line-height:1.3;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.wage-ex-num .wage-ex-unit{font-size:17px;letter-spacing:.04em}
+.wage-ex-calc{margin-top:4px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
+/* 大きな一文（/work/ の「最大で月4万円以上の工賃」） */
+.wage-big{color:var(--shu-deep);font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.5;letter-spacing:.04em}
+@media (min-width:768px){
+  .wage-ex-num{font-size:30px}
+  .wage-ex-calc{font-size:14px}
+  .wage-big{font-size:28px}
+}
+@media (min-width:1024px){
+  .wage-ex-num{font-size:32px}
+}
+
+
+/* ---------- 14. 下層ページで使う部品 ---------- */
+/* 写真と文の2列（ジグザグ）。基本は写真が上、lg以上で左右に */
+.media{display:grid;grid-template-columns:minmax(0,1fr);grid-row-gap:24px;align-items:center}
+.media + .media{margin-top:56px}
+/* 縦長の写真（お花ジェル）は小さめに中央へ */
+.media-photo--portrait{width:100%;max-width:300px;margin-left:auto;margin-right:auto}
+/* 点線の特別枠（お花を生ける時間）：トップ・/work/ 共通 */
+.special{position:relative;margin-top:56px;padding:36px 20px 20px;border:2px dashed var(--terra);border-radius:28px}
+.special-label{position:absolute;top:-15px;left:20px;margin:0}
+.special-photo img{display:block;width:100%;height:auto;border-radius:20px}
+.special-body{margin-top:20px}
+.special-body h3 + p{margin-top:10px}
+/* ベージュの小さな枠（/flow/ の「就労継続支援B型とは」「中区の窓口」など） */
+.aside-box{padding:20px;border-radius:var(--r-card);background:var(--beige)}
+.aside-title{font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.6}
+.aside-box > * + *{margin-top:8px}
+.page-head .aside-box{max-width:46em;margin-top:24px}
+.page-head .aside-box p{max-width:38em}
+/* 引用の枠（/flow/ の「サービス管理責任者から」。名前と写真は付けない） */
+.quote-box{padding:24px 20px;border-radius:20px;background:var(--mori-pale)}
+.quote-box figcaption{margin:0 0 8px;color:var(--mori);font-size:14px;font-weight:700;letter-spacing:.06em}
+.quote-box blockquote{margin:0;font-family:var(--font-display);font-size:17px;font-weight:500;line-height:1.9}
+/* 地図の枠（11章） */
+.map{overflow:hidden;border-radius:var(--r-photo);background:var(--beige)}
+.map iframe{display:block;width:100%;height:300px;border:0}
+/* 制度の出典（/flow/） */
+.sources{font-size:13px;line-height:1.8;color:var(--ink-sub)}
+.sources ul{margin-top:8px;padding-left:1.4em}
+.sources li + li{margin-top:4px}
+@media (min-width:768px){
+  .media-photo--portrait{max-width:360px}
+  .special{padding:40px 32px 32px}
+  .special-label{left:32px}
+  .aside-box{padding:24px 28px}
+  .quote-box{padding:28px 32px}
+  .map iframe{height:400px}
+  .sources{font-size:14px}
+}
+@media (min-width:1024px){
+  .media{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-column-gap:56px}
+  .media-photo{grid-column:1;grid-row:1}
+  .media-body{grid-column:2;grid-row:1}
+  .media--reverse .media-photo{grid-column:2}
+  .media--reverse .media-body{grid-column:1}
+  .media + .media{margin-top:72px}
+  .special{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-column-gap:40px;align-items:center;padding:44px 40px 40px}
+  .special-body{margin-top:0}
+}
+
+
+/* ---------- 15. 次に読む（8-15・下層ページの見学の案内の前） ---------- */
+/* 上の余白は、直前の .sec の下の余白をそのまま使う。直前が色の帯のときだけ空ける */
+.next-read{padding:0}
+.band + .next-read{padding-top:56px}
+.next-title{margin-bottom:16px;font-size:20px;line-height:1.5}
+.next-list{display:grid;grid-template-columns:minmax(0,1fr);grid-gap:16px;margin:0;padding:0;list-style:none}
+.next-list li{display:flex}
+.next-card{position:relative;display:block;flex:1 1 auto;padding:20px 60px 20px 20px;border-radius:var(--r-card);background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
+.next-name{display:block;font-family:var(--font-display);font-size:18px;font-weight:700;line-height:1.5}
+.next-desc{display:block;margin-top:4px;font-size:14px;line-height:1.7;color:var(--ink-sub)}
+.next-card svg{position:absolute;top:50%;right:20px;margin-top:-12px;color:var(--shu-deep)}
+.next-card:hover{color:var(--ink)}
+.next-card:hover .next-name{color:var(--shu-deep);text-decoration:underline;text-underline-offset:4px}
+@media (min-width:768px){
+  .band + .next-read{padding-top:72px}
+  .next-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:24px}
+  .next-card{padding:24px 64px 24px 28px}
+  .next-card svg{right:24px}
+}
+@media (min-width:1024px){
+  .next-list--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+
+/* ---------- 16. 見学・体験のご案内（8-16・全ページの最後・いちばん目立つ箱） ---------- */
+.visit{padding:64px 0}
+.visit-panel{padding:24px;border-radius:var(--r-panel);background:var(--shu-pale)}
+.visit-text h2{margin-top:8px}
+.visit-text h2 + p{margin-top:16px}
+.visit .btn-tel--big{margin-top:24px}
+.visit-other{margin-top:14px;font-size:14px;line-height:1.8;color:var(--ink-sub)}
+.visit-text h3{margin-top:32px;font-size:18px}
+.visit .leaf-list{margin-top:12px;font-size:15px;line-height:1.8}
+.visit-side{margin-top:32px}
+.visit-side img{display:block;width:100%;height:auto;border-radius:var(--r-photo)}
+.visit-address{margin-top:16px;font-size:15px;font-weight:700;line-height:1.7}
+.visit-side .link-arrow{margin-top:-2px}
+@media (min-width:768px){
+  .visit{padding:80px 0}
+  .visit-panel{padding:56px}
+  .visit .leaf-list{font-size:16px}
+}
+@media (min-width:1024px){
+  .visit{padding:96px 0}
+  .visit-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-column-gap:56px;align-items:start}
+  .visit-side{margin-top:6px}
+}
+
+
+/* ---------- 17. フッター（8-17） ---------- */
+.site-footer{padding:56px 0;background:var(--foot-bg);color:var(--foot-ink)}
+.site-footer a{color:var(--foot-ink);text-decoration:underline;text-underline-offset:3px}
+.site-footer a:hover{color:#fff}
+.site-footer a:focus{outline-color:var(--foot-ink)}
+.foot-logo{display:block;width:auto;height:44px;margin-bottom:20px}
+.foot-info p{font-size:14px;line-height:2}
+.foot-nav{margin-top:36px}
+.foot-nav ul{margin:0;padding:0;list-style:none}
+.foot-nav li a{display:inline-block;padding:10px 0;font-size:15px;line-height:1.6}
+.foot-nav p{margin-top:16px;font-size:14px;line-height:1.8}
+.foot-nav p a{display:inline-block;padding:10px 0}
+.foot-bottom{margin-top:40px;padding-top:20px;border-top:1px solid rgba(250,246,239,.2);color:var(--foot-sub);font-size:13px;line-height:1.8}
+@media (min-width:768px){
+  .site-footer{padding:72px 0}
+  /* md（タブレット）は右の列をページ名の長さに合わせ、左の情報が途中で折れないようにする */
+  .site-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-column-gap:48px}
+  .foot-info p{font-size:15px}
+  .foot-nav{margin-top:56px}
+  .foot-bottom{grid-column:1 / 3;font-size:13px}
+}
+@media (min-width:1024px){
+  .site-footer .wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+}
+
+
+/* ---------- 18. トップ（index.html） ---------- */
+/* 18-1 ヒーロー＋信用の帯（8-6・試作で確かめたCSS） */
+.hero{padding:4px 0 28px}
+.hero-grid{display:flex;flex-direction:column}
+.hero-photos{order:-1;margin-bottom:18px}
+.hero-main{position:relative;margin:0 8px 10px 0}
+.hero-main::before{content:"";position:absolute;top:10px;left:10px;right:-8px;bottom:-10px;background:var(--mori-pale);border-radius:18px}
+.hero-main img{position:relative;display:block;width:100%;height:auto;border-radius:16px}
+.hero-sub{display:none}
+.hero-note{margin:14px 0 0;font-size:12px;line-height:1.6;color:var(--ink-sub)}
+.hero-eyebrow{display:none}
+.hero-catch{margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:23px;line-height:1.5;letter-spacing:.04em;font-feature-settings:"palt"}
+.hero-catch em{font-style:normal;background:linear-gradient(transparent 62%,var(--shu-pale) 62%)}
+.hero-h1{margin:0 0 12px;font-size:14px;line-height:1.6;font-weight:700;color:var(--ink-sub)}
+.hero-lead{margin:16px 0 0;font-size:16px}
+.hero-badges{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-gap:8px}
+.hero-badges li{min-height:64px;padding:8px 12px;border-radius:14px;background:var(--card);box-shadow:var(--shadow-badge);line-height:1.35}
+.hero-badges small{display:block;font-size:11px;font-weight:700;color:var(--ink-sub)}
+.hero-badges b{display:block;margin-top:2px;font-family:var(--font-display);font-size:16px;color:var(--shu-deep)}
+.hero-cta{margin-top:18px}
+.hero-cta .btn-tel{display:block}
+.hero-cta .link-arrow{margin-top:2px}
+/* 電話ボタンの影が帯にかからないよう24px空ける */
+.trust{margin:24px 0 0;padding:14px 16px;border-radius:16px;background:var(--beige)}
+.trust dl{margin:0;display:grid;grid-template-columns:1fr 1fr;grid-gap:8px 16px}
+/* 2列のときは5つ目（運営）を幅いっぱいにして、会社名を1行に */
+.trust dl>div:last-child{grid-column:1 / -1}
+.trust dt{font-size:13px;color:var(--ink-sub)}
+.trust dd{margin:0;font-size:15px;font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums}
+.trust .link-arrow{display:block;margin:-2px 0 -10px;font-size:14px}
+.hero-eyebrow .flecks{margin-right:8px}
+@media (min-width:768px){
+  .hero{padding:24px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-column-gap:32px;align-items:center}
+  .hero-photos{order:0;margin:0}
+  .hero-main{margin:0 14px 14px 0}
+  .hero-main::before{top:14px;left:14px;right:-14px;bottom:-14px;border-radius:24px}
+  .hero-main img{border-radius:22px}
+  .hero-note{margin-top:20px;font-size:13px}
+  .hero-text{display:flex;flex-direction:column}
+  .hero-eyebrow{display:inline-block;align-self:flex-start;margin:0 0 14px;padding:4px 14px;border-radius:999px;background:var(--mori-pale);color:var(--mori);font-size:13px;font-weight:700;line-height:1.6}
+  .hero-catch{font-size:28px}
+  .trust{padding:16px 24px}
+  .trust dl{grid-template-columns:repeat(3,auto)}
+  .trust dl>div:last-child{grid-column:auto}
+}
+@media (min-width:1024px){
+  .hero-grid{grid-column-gap:48px}
+  .hero-catch{font-size:34px;margin-bottom:12px}
+  .hero-h1{font-size:15px}
+}
+@media (min-width:1180px){
+  .hero{padding:28px 0 40px}
+  .hero-grid{grid-template-columns:520px minmax(0,1fr);grid-column-gap:56px}
+  .hero-main{margin:0 18px 18px 0}
+  .hero-main::before{top:18px;left:18px;right:-18px;bottom:-18px;border-radius:28px}
+  .hero-main img{border-radius:28px}
+  .hero-photo-row{display:flex;align-items:flex-start}
+  /* 大きい写真に16px重ねる（-44pxだと文の列との間が12〜24pxしか残らない） */
+  .hero-sub{display:block;position:relative;flex:0 0 240px;width:240px;margin:-40px 0 0 -16px}
+  .hero-sub img{display:block;width:100%;height:auto;border:6px solid var(--bg);border-radius:18px}
+  .hero-sub figcaption{margin-top:4px;font-size:13px;line-height:1.5;color:var(--ink-sub)}
+  .hero-photo-row .hero-note{margin:28px 0 0 20px}
+  .hero-catch{font-size:40px}
+  .hero-lead{margin:10px 0 0}
+  .hero-badges{display:flex;margin-top:22px}
+  .hero-badges li{display:flex;flex-direction:column;align-items:center;justify-content:center;width:112px;height:112px;min-height:0;margin-right:12px;padding:0;border-radius:50%;text-align:center}
+  .hero-badges b{font-size:18px}
+  .hero-cta{display:flex;align-items:center;margin-top:24px}
+  .hero-cta .btn-tel{display:inline-block}
+  .hero-cta .link-arrow{margin:-10px 0 -10px 20px}
+  .trust{margin-top:32px;padding:16px 28px}
+  .trust-row{display:flex;align-items:center;justify-content:space-between}
+  .trust dl{display:flex}
+  .trust dl>div{padding:0 22px;border-left:1px solid var(--line)}
+  .trust dl>div:first-child{padding-left:0;border-left:0}
+  .trust .link-arrow{margin:-10px 0}
+}
+
+/* 18-2 はじめての方へ（#worry・淡い緑の帯）：不安カード4枚 基本1列・md 2列・lg 4列 */
+.worry-cards{margin-top:8px}
+.worry-card{position:relative;margin-top:28px;padding:46px 20px 24px;border-radius:var(--r-card);background:var(--card);box-shadow:var(--shadow)}
+.worry-icon{position:absolute;top:-28px;left:50%;display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:var(--card);box-shadow:0 4px 12px rgba(58,43,36,.08);color:var(--mori)}
+.worry-icon svg{width:26px;height:26px}
+.worry-card h3{font-size:17px;line-height:1.6;text-align:center}
+.worry-card h3::after{content:"";display:block;width:40px;height:1px;margin:14px auto 0;background:var(--line)}
+.worry-card p{margin-top:14px;font-size:16px;line-height:1.85}
+.worry-closing{margin-top:40px}
+@media (min-width:1024px){
+  .worry-closing{margin-top:56px}
+}
+
+/* 18-3 作業場のこと（#space）：基本は 写真1 → 文 → 写真2。lg以上は左に写真2枚（段違い・重ねない）・右に文 */
+.space-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-row-gap:32px}
+.space-photo2{width:60%;margin-left:auto}
+.space-text .sec-head{margin-bottom:16px}
+.space-text .leaf-list{margin-top:20px}
+@media (min-width:1024px){
+  .space-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"p1 text" "p2 text";grid-column-gap:64px;grid-row-gap:28px}
+  .space-photo1{grid-area:p1}
+  .space-photo2{grid-area:p2}
+  .space-text{grid-area:text;align-self:center}
+}
+
+/* 18-4 お仕事のこと（#work）：作業カード4枚 基本2列・lg 4列 */
+.work-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:28px 16px;margin:0;padding:0;list-style:none}
+.work-card h3{margin-top:14px;font-size:17px;line-height:1.5}
+.work-card .tag{margin-top:8px}
+/* 375px未満の2列のカードは狭いので、タグの左右と字間を詰めて1行に入れる（360pxで「1階のカフェで使いま／す」と折れないように） */
+.work-card .tag{padding:1px 6px;letter-spacing:0}
+@media (min-width:375px){
+  .work-card .tag{padding:1px 8px;letter-spacing:.02em}
+}
+.work-card p{margin-top:8px;font-size:15px;line-height:1.75}
+.work-note{max-width:38em;margin-top:32px}
+@media (min-width:768px){
+  .work-cards{grid-gap:36px 24px}
+}
+@media (min-width:1024px){
+  .work-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+  /* 1024〜1179 は見出しが2行になるカードがあるので、2行分の高さをそろえてタグの位置をそろえる */
+  .work-card h3{min-height:3em}
+}
+@media (min-width:1180px){
+  .work-card h3{min-height:0}
+}
+
+/* 18-5 1日の流れと工賃（#day）：白い大きなパネル。lg以上は左＝タイムライン・右＝工賃 */
+.day-time > p,.day-wage > p{margin-top:12px}
+.day-time .timeline{margin-top:24px}
+.day-time .day-after{margin-top:20px}
+.day-after{font-size:15px}
+.day-wage{margin-top:40px;padding-top:36px;border-top:1px solid var(--line)}
+.day-wage .label-pill{margin-top:12px}
+.day-wage .tbl-wrap{margin-top:16px}
+.day-wage .note{margin-top:12px}
+.day-wage .day-after{margin-top:12px}
+@media (min-width:1024px){
+  .day-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .day-time{padding-right:48px}
+  .day-wage{margin-top:0;padding:0 0 0 48px;border-top:0;border-left:1px solid var(--line)}
+}
+
+/* 花の小休止（見出しなし・<section> にしない）：切り抜かずに高さをそろえる */
+.trio-sec{padding:0 0 64px}
+.trio{margin:0}
+.trio-row{display:flex;flex-wrap:wrap;align-items:flex-start}
+.trio-item{min-width:0}
+.trio-item img{display:block;width:100%;height:auto;border-radius:20px}
+.trio-item--bench{order:-1;flex:0 0 100%;margin-bottom:12px}
+/* 基本〜1023 は bench を幅いっぱい、その下に bouquet と tile を2列（14-6）。basis を 0px にすると bouquet が bench の行に幅0で入り込むので 1px */
+.trio-item--bouquet{flex:0.668 1 1px}
+.trio-item--tile{flex:0.75 1 1px;margin-left:12px}
+.trio figcaption{margin-top:12px;text-align:center}
+@media (min-width:768px){
+  .trio-sec{padding-bottom:80px}
+}
+@media (min-width:1024px){
+  .trio-sec{padding-bottom:96px}
+  .trio-row{flex-wrap:nowrap}
+  .trio-item--bouquet{order:0;flex:0.668 1 0px}
+  .trio-item--bench{order:0;flex:1.5 1 0px;margin:0 0 0 16px}
+  .trio-item--tile{order:0;flex:0.75 1 0px;margin-left:16px}
+}
+
+/* 18-7 人のこと（#people・淡いテラコッタの帯） */
+.people-row{display:grid;grid-template-columns:minmax(0,1fr);grid-row-gap:28px;align-items:center}
+.people-photo{max-width:1024px}
+.people-text h3 + p{margin-top:10px}
+.people-cards{display:grid;grid-template-columns:minmax(0,1fr);grid-gap:16px;max-width:840px;margin:48px auto 0;padding:0;list-style:none}
+.people-card{overflow:hidden;border-radius:var(--r-card);background:var(--card);box-shadow:var(--shadow)}
+.people-card .ph-sq{border-radius:0}
+.people-card-body{padding:20px}
+.people-card-body h3 + p{margin-top:8px}
+.people-closing{margin-top:48px}
+.people-closing p + p{margin-top:12px}
+@media (min-width:768px){
+  .people-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:24px}
+  .people-card-body{padding:24px 28px 28px}
+}
+@media (min-width:1024px){
+  .people-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-column-gap:56px}
+  .people-closing{margin-top:64px}
+}
+
+/* 18-8 ご利用までの流れ（#flow）：丸ラベル → 6段 → 小さな箱3つ（lg 3列） */
+.flow-pill{margin-bottom:28px}
+.info-boxes{display:grid;grid-template-columns:minmax(0,1fr);grid-gap:16px;margin-top:32px}
+.info-box{padding:20px;border-radius:var(--r-card)}
+.info-box--beige{background:var(--beige)}
+.info-box--mori{background:var(--mori-pale)}
+.info-box--line{border:1px solid var(--line);background:var(--card)}
+.info-box h3{font-size:18px}
+.info-box h3 + *{margin-top:8px}
+.info-box p,.info-box li{font-size:15px;line-height:1.8}
+@media (min-width:768px){
+  .info-box{padding:24px 28px}
+}
+@media (min-width:1024px){
+  .info-boxes{grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:24px;margin-top:40px}
+  .info-box h3{font-size:19px}
+}
+
+/* 18-9 よくある質問（#faq・ベージュの帯）：lg以上は 左＝見出し・右＝質問 */
+@media (min-width:1024px){
+  .faq-layout{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-areas:"head list" "more list";grid-template-rows:auto 1fr;grid-column-gap:64px;align-items:start}
+  .faq-layout .sec-head{grid-area:head;margin-bottom:0}
+  .faq-layout .faq-list{grid-area:list}
+  .faq-layout .sec-more{grid-area:more;margin-top:24px}
+}
+
+/* 18-11 関係機関の方へ（#partners・淡い緑の帯・波なし・朱の塗りは使わない） */
+.partners-band{padding:48px 0}
+.partners-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-row-gap:28px}
+.partners-text h2{margin-top:8px}
+.contact-lines{margin:0}
+.contact-lines > div{display:flex;flex-wrap:wrap;align-items:baseline;padding:6px 0}
+.contact-lines dt{width:10em;flex-shrink:0;font-size:14px;font-weight:700;color:var(--ink-sub)}
+.contact-lines dd{flex:1 1 8em;min-width:0;margin:0;font-size:20px;font-weight:700;line-height:1.5;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.contact-lines dd small{display:inline-block;font-size:14px;font-weight:400;letter-spacing:.02em}
+.contact-lines dd a{display:inline-block;margin:-7px 0;padding:7px 0}
+.contact-lines .dd-mail{font-size:16px;letter-spacing:.02em}
+.contact-lines .dd-mail a{display:inline;margin:0;padding:10px 0}
+.partners-side .btn-line{margin-top:20px}
+@media (min-width:768px){
+  .partners-band{padding:64px 0}
+}
+@media (min-width:1024px){
+  .partners-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-column-gap:64px;align-items:center}
+}
+
+
+/* ---------- 19. 404（ルートからのパスで読む・20章） ---------- */
+.notfound-photo{width:240px;max-width:100%}
+.notfound-photo img{display:block;width:100%;height:auto;border-radius:20px}
+.notfound-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-gap:32px}
+@media (min-width:768px){
+  .notfound-grid{grid-template-columns:minmax(0,1fr) 240px;grid-column-gap:48px;align-items:start}
+}
+
+
+/* ---------- 20. 動き（9-1）：最初から全部見える。JSが reveal-on を付けたときだけ隠してから出す ---------- */
+.reveal-on .reveal{opacity:0;-webkit-transform:translateY(12px);transform:translateY(12px);transition:opacity .5s ease-out,transform .5s ease-out}
+.reveal-on .reveal.is-in{opacity:1;-webkit-transform:none;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal-on .reveal{opacity:1;-webkit-transform:none;transform:none;transition:none}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+@media print{ .reveal-on .reveal{opacity:1 !important;-webkit-transform:none !important;transform:none !important} }
+
+
+/* ---------- 21. 印刷（22章） ---------- */
+@media print{
+  @page{margin:14mm 12mm}
+  html,body{background:#fff !important}
+  body{padding:0 !important;color:#000;font-size:11pt;line-height:1.7}
+  *,*::before,*::after{box-shadow:none !important;text-shadow:none !important}
+  h1,h2,h3,p,li,dt,dd,th,td,figcaption,small,b,.eyebrow,.note,.page-lead,.sec-lead{color:#000 !important}
+  a{color:#000 !important;text-decoration:underline}
+  /* 出さない：メニューとボタン・固定バー・印刷ボタン・すべて開く・目次・地図・写真・波・次に読む */
+  .skip-link,.gnav,.hd-tel,.hd-btns,.site-menu,.sp-bar,[data-print],[data-faq-toggle],.toc,.map,.wave,.next-read,
+  img,figure img,.photo-frame,.ph-sq,.hero-photos,.trio-sec,.people-photo,.visit-side figure,.page-head-photo,.notfound-photo,.special-photo{display:none !important}
+  /* ヘッダーのロゴと2行は出す（どこの事業所の紙か分かるように） */
+  .site-header{position:static !important;height:auto;padding:0 0 8pt;border-bottom:1px solid #999;background:#fff}
+  .site-header .wrap{padding:0;max-width:none}
+  .logo img{display:inline-block !important;height:28pt}
+  .logo-label{color:#000 !important;border-left-color:#999}
+  .foot-logo,.foot-nav ul{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .sec,.band,.visit,.page-head,.partners-band,.site-footer{padding-top:6pt !important;padding-bottom:6pt !important}
+  .band,.band--mori,.band--terra,.band--beige,.page-top--partners,.panel,.card,.visit-panel,.info-box,.aside-box,.quote-box,.trust,.wage-ex,.faq-item,.next-card,.step,.worry-card,.people-card,.tbl-wrap,.tbl--def th,.tbl--wage thead th,.label-pill,.site-footer{background:#fff !important}
+  .panel,.card,.visit-panel,.info-box,.aside-box,.quote-box,.wage-ex,.faq-item,.step,.worry-card,.people-card{border:1px solid #999}
+  .site-footer{color:#000;border-top:1px solid #999}
+  .site-footer a{color:#000 !important}
+  .foot-bottom{color:#000;border-top-color:#999}
+  .btn-tel,.btn-tel--big{display:block;min-height:0;padding:0;background:none !important;color:#000 !important;text-align:left}
+  .btn-tel--big svg{display:none}
+  .btn-line{border-color:#000;color:#000}
+  .tl-time,.wage-ex-num,.step-num,.contact-lines dd,.hero-badges b,.wage-big{color:#000 !important}
+  .step-num{border-color:#000}
+  /* 外部リンクの後ろにURLを出す（電話には出さない） */
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+  a[href^="tel:"]::after{content:none}
+  /* 表・カード・FAQ・見学の案内の途中でページを切らない */
+  table,.card,.faq-item,.visit-panel{break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid;page-break-after:avoid}
+  .faq-item summary::after{display:none}
+  /* 紙の幅（約703px）は md 未満でカードが1列になるので、余白を詰めて枚数を減らす（文字の大きさ・印刷する物は上のとおり） */
+  .page-top--partners + .sec{padding-top:6pt !important}
+  .grid{grid-gap:6pt !important}
+  .card{padding:6pt 9pt !important}
+  .sec-head{margin-bottom:6pt !important}
+  .tbl th,.tbl td{padding:3pt 8pt !important}
+  .tbl--def th{width:26% !important;padding-top:6pt !important}
+  .visit-panel{padding:8pt 12pt !important}
+  .visit-text h3,.visit-side{margin-top:8pt !important}
+  .foot-info p{line-height:1.6 !important}
+  .foot-nav{margin-top:4pt !important}
+  .foot-nav p,.foot-nav p a{margin-top:0 !important;padding:0 !important}
+  .foot-bottom{margin-top:6pt !important;padding-top:4pt !important}
+}
+
+
+/* =====================================================================
+   ページ別の追記（下層ページの担当が、自分の目印の下に書き足す）
+   - 書き足すCSSも7章の決まり（clamp・aspect-ratio・フレックスの gap などを使わない）
+   - 印刷で消したい物があれば、その目印の下に @media print{…} を書く
+   ===================================================================== */
+/* ===== page: work ===== */
+/* #ikebana：点線の特別枠が節の頭に来るので、上の余白を詰める（ページ内目次で飛んだとき、ラベルが固定ヘッダーに隠れない分だけ残す） */
+.p-work-special{margin-top:24px}
+/* #day：タイムラインの下の文と小見出し */
+.p-work-after-tl{margin-top:24px}
+/* #pace：カードの中の .prose は、1つ目の小見出しの上を空けない */
+.p-work-notes > h3:first-child{margin-top:0}
+/* #pace：締めの一文 */
+.p-work-closing{margin-top:40px}
+/* #wage：表と例の箱は lg 以上で横に2つ（md の幅だと、表の「＋皆勤賞1,000円」が枠に付くため）。縦に並ぶ間は小見出しの上の余白で区切る */
+@media (min-width:1024px){
+  .p-work-closing{margin-top:56px}
+  .p-work-wage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column-gap:24px}
+}
+/* ===== page: flow ===== */
+/* #steps：6段目の下の引用の枠。md以上は段の説明の列にそろえる（.flow-step の左60px＋段の名前の列220/260px＋間32px） */
+.p-flow-quote{margin-top:32px}
+/* #fee：利用料の表。1列目（世帯の区分）を広く、表の幅は文と同じ38字まで。スマホは左右の余白を少し詰める */
+.p-flow-fee{max-width:38em}
+.p-flow-fee th:first-child{width:62%}
+.p-flow-fee th,.p-flow-fee td{padding-left:12px;padding-right:12px}
+/* #selection：見出しのかたまりで節が終わるので、下を空けない */
+.p-flow-head-end{margin-bottom:0}
+/* #window：中区の窓口の枠（ページの頭の枠と同じ46字まで） */
+.p-flow-ward{max-width:46em}
+/* 制度の出典（窓口の枠の下） */
+.p-flow-sources{margin-top:40px}
+@media (min-width:768px){
+  .p-flow-quote{max-width:680px;margin-left:312px}
+  .p-flow-fee th,.p-flow-fee td{padding-left:20px;padding-right:20px}
+}
+@media (min-width:1024px){
+  .p-flow-quote{margin-top:40px;margin-left:352px}
+  .p-flow-sources{margin-top:56px}
+}
+/* ===== page: faq ===== */
+/* ===== page: access ===== */
+/* 地図の上の住所：ピンのアイコン（朱の線・飾り）＋太字 */
+.p-access-addr{display:flex;align-items:flex-start;margin-top:16px;font-weight:700;line-height:1.7}
+.p-access-addr svg{flex-shrink:0;margin:1px 8px 0 0;color:var(--shu)}
+/* 地図・駅のカード・入口の写真の下の一文（1行は最大38字） */
+.p-access-after{max-width:38em;margin-top:20px}
+/* 最寄り駅のカード：基本（1列）と xl は左に電車のアイコン。md・lg は3列で狭いのでアイコンを上に */
+.p-access-station{display:flex;align-items:center}
+.p-access-station-icon{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:56px;height:56px;margin-right:16px;border-radius:50%;background:var(--mori-pale);color:var(--mori)}
+.p-access-station-icon svg{width:30px;height:30px}
+.p-access-station h3{min-width:0;font-size:19px;line-height:1.5}
+.p-access-route{display:block;margin-bottom:2px;font-family:var(--font-body);font-size:13px;line-height:1.6;letter-spacing:.04em;color:var(--ink-sub)}
+.p-access-name{display:block}
+.p-access-walk{display:block;margin-top:2px;color:var(--shu-deep);font-size:17px}
+/* 入口の写真：lg以上は幅720px（切り抜かない） */
+.p-access-photo{max-width:720px}
+@media (min-width:768px){
+  .p-access-after{margin-top:24px}
+  .p-access-station{display:block;padding:24px 20px}
+  .p-access-station-icon{margin:0 0 14px}
+}
+@media (min-width:1024px){
+  .p-access-station{padding:28px}
+  .p-access-station h3{font-size:20px}
+}
+@media (min-width:1180px){
+  .p-access-station{display:flex}
+  .p-access-station-icon{margin:0 18px 0 0}
+}
+/* ===== page: partners ===== */
+/* 19-2 連絡先カード：アイコン＋項目名（14px）＋番号（26px太字・折り返さない）＋補足（13px） */
+.p-partners-tel-label{display:flex;align-items:center;font-size:14px;font-weight:700;line-height:1.6;color:var(--ink-sub)}
+.p-partners-tel-label .icon{width:22px;height:22px;margin-right:8px;color:var(--mori)}
+.p-partners-tel-num{margin-top:6px;font-size:26px;font-weight:700;line-height:1.4;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.p-partners-tel-num a{display:inline-block;padding:4px 0}
+.p-partners-tel-note{margin-top:4px;font-size:13px;line-height:1.7;color:var(--ink-sub)}
+/* 19-2 カードの下のメール（押せる高さ44px以上・狭い画面では＠の前で折り返す） */
+.p-partners-mail{margin-top:16px;font-size:15px;font-weight:700;line-height:1.6;color:var(--ink-sub)}
+.p-partners-mail a{display:inline-block;padding:10px 0;font-size:17px;letter-spacing:.02em}
+/* 19-3 要点カード：項目名（14px・森の緑・太字）＋文 */
+.p-partners-points dt{font-size:14px;font-weight:700;line-height:1.6;letter-spacing:.06em;color:var(--mori)}
+.p-partners-points dd{margin-top:6px}
+/* 19-4 できること／事前にお伝えしたいこと */
+.p-partners-care .card > h3 + *{margin-top:16px}
+/* 19-8 外部の掲載（押せる高さ44px以上・前置きの文とリンクの間を詰める） */
+.p-partners-listings .sec-head{margin-bottom:16px}
+.p-partners-ext{margin:0;padding:0;list-style:none}
+.p-partners-ext a{display:inline-block;padding:10px 0;font-weight:700;line-height:1.6}
+@media (min-width:768px){
+  /* md の3列はカードが狭いので、番号が折れずに入る大きさに */
+  .p-partners-tels .card{padding:24px 20px}
+  .p-partners-tel-num{font-size:22px}
+  /* 22px だと押せる高さが39pxになるので、余白を足して44px以上に（負の margin で位置は変えない） */
+  .p-partners-tel-num a{margin:-3px 0;padding:7px 0}
+}
+@media (min-width:1024px){
+  .p-partners-tels .card{padding:28px}
+  .p-partners-tel-num{font-size:26px}
+}
+/* 印刷：連絡先は3列、要点とできる配慮は2列（A4で枚数を減らし、そのまま渡せるように） */
+@media print{
+  .p-partners-tels{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .p-partners-points,.p-partners-care{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}

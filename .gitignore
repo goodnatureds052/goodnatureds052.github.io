@@ -1,0 +1,13 @@
+*.md
+_*/
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.bak
+*.lnk
+*.psd
+*.ai
+*.pptx
+*.docx
+*.xlsx
