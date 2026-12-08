@@ -240,6 +240,7 @@ body{padding-bottom:64px;padding-bottom:calc(64px + env(safe-area-inset-bottom))
 .page-head h1{font-size:25px;line-height:1.45;letter-spacing:.04em}
 .page-lead{margin-top:16px;max-width:38em}
 .page-head-actions{margin-top:20px}
+.page-head-actions .btn-line{margin:0 8px 8px 0}
 .page-head-photo{display:none}
 .toc{margin-top:24px}
 .toc ul{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none}
@@ -289,6 +290,9 @@ body{padding-bottom:64px;padding-bottom:calc(64px + env(safe-area-inset-bottom))
 .band--terra a:not(.btn-tel),.visit-panel a:not(.btn-tel),.wage-ex a{color:var(--shu-deeper)}
 /* 外部リンクのアイコン */
 .ext-icon{display:inline-block;width:16px;height:16px;margin:0 0 0 4px;vertical-align:-2px}
+/* メールアドレスの下の「※営業のご連絡はお断りしています」（12/8）：小さく・細く・控えめな色 */
+.no-sales{display:inline-block;font-size:13px;font-weight:400;line-height:1.7;letter-spacing:.02em;color:var(--ink-sub)}
+.site-footer .no-sales{color:var(--foot-sub)}
 /* 大きい電話ボタンの番号：360px未満（320pxなど）は20pxにして1行に収める */
 @media (min-width:360px){
   .btn-tel--big b{font-size:26px}
@@ -597,6 +601,9 @@ figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
 .foot-nav li a{display:inline-block;padding:10px 0;font-size:15px;line-height:1.6}
 .foot-nav p{margin-top:16px;font-size:14px;line-height:1.8}
 .foot-nav p a{display:inline-block;padding:10px 0}
+/* 1階のお店（同じグループ）へのリンク：項目名は小さく、リンクは外部リンク（LITALICO）と同じ14px（12/8） */
+.foot-nav .foot-shops-title{margin-top:20px;font-size:13px;color:var(--foot-sub)}
+.foot-nav .foot-shops li a{font-size:14px;line-height:1.8}
 .foot-bottom{margin-top:40px;padding-top:20px;border-top:1px solid rgba(250,246,239,.2);color:var(--foot-sub);font-size:13px;line-height:1.8}
 @media (min-width:768px){
   .site-footer{padding:72px 0}
@@ -678,7 +685,7 @@ figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
   .hero-lead{margin:10px 0 0}
   .hero-badges{display:flex;margin-top:22px}
   .hero-badges li{display:flex;flex-direction:column;align-items:center;justify-content:center;width:112px;height:112px;min-height:0;margin-right:12px;padding:0;border-radius:50%;text-align:center}
-  .hero-badges b{font-size:18px}
+  .hero-badges b{font-size:18px;max-width:100px}
   .hero-cta{display:flex;align-items:center;margin-top:24px}
   .hero-cta .btn-tel{display:inline-block}
   .hero-cta .link-arrow{margin:-10px 0 -10px 20px}
@@ -780,6 +787,11 @@ figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
 .people-row{display:grid;grid-template-columns:minmax(0,1fr);grid-row-gap:28px;align-items:center}
 .people-photo{max-width:1024px}
 .people-text h3 + p{margin-top:10px}
+/* 1階のお店（同じグループ）へのリンク：外部・別タブ。押せる高さ44px以上（12/8） */
+.shop-links-title{margin-top:20px;font-size:14px;font-weight:700;line-height:1.6;color:var(--ink-sub)}
+.shop-links{margin:2px 0 0;padding:0;list-style:none}
+.shop-links a{display:inline-block;padding:10px 0;font-weight:700;line-height:1.6}
+.shop-links-note{margin-top:4px;font-size:14px;line-height:1.7;color:var(--ink-sub)}
 .people-cards{display:grid;grid-template-columns:minmax(0,1fr);grid-gap:16px;max-width:840px;margin:48px auto 0;padding:0;list-style:none}
 .people-card{overflow:hidden;border-radius:var(--r-card);background:var(--card);box-shadow:var(--shadow)}
 .people-card .ph-sq{border-radius:0}
@@ -871,14 +883,14 @@ figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
   h1,h2,h3,p,li,dt,dd,th,td,figcaption,small,b,.eyebrow,.note,.page-lead,.sec-lead{color:#000 !important}
   a{color:#000 !important;text-decoration:underline}
   /* 出さない：メニューとボタン・固定バー・印刷ボタン・すべて開く・目次・地図・写真・波・次に読む */
-  .skip-link,.gnav,.hd-tel,.hd-btns,.site-menu,.sp-bar,[data-print],[data-faq-toggle],.toc,.map,.wave,.next-read,
+  .skip-link,.gnav,.hd-tel,.hd-btns,.site-menu,.sp-bar,[data-print],.page-head-actions,[data-faq-toggle],.toc,.map,.wave,.next-read,
   img,figure img,.photo-frame,.ph-sq,.hero-photos,.trio-sec,.people-photo,.visit-side figure,.page-head-photo,.notfound-photo,.special-photo{display:none !important}
   /* ヘッダーのロゴと2行は出す（どこの事業所の紙か分かるように） */
   .site-header{position:static !important;height:auto;padding:0 0 8pt;border-bottom:1px solid #999;background:#fff}
   .site-header .wrap{padding:0;max-width:none}
   .logo img{display:inline-block !important;height:28pt}
   .logo-label{color:#000 !important;border-left-color:#999}
-  .foot-logo,.foot-nav ul{display:none !important}
+  .foot-logo,.foot-nav ul,.foot-shops-title{display:none !important}
   .wrap{max-width:none;padding:0}
   .sec,.band,.visit,.page-head,.partners-band,.site-footer{padding-top:6pt !important;padding-bottom:6pt !important}
   .band,.band--mori,.band--terra,.band--beige,.page-top--partners,.panel,.card,.visit-panel,.info-box,.aside-box,.quote-box,.trust,.wage-ex,.faq-item,.next-card,.step,.worry-card,.people-card,.tbl-wrap,.tbl--def th,.tbl--wage thead th,.label-pill,.site-footer{background:#fff !important}

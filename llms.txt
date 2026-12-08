@@ -8,9 +8,9 @@
 - 所在地：〒460-0016 愛知県名古屋市中区橘一丁目17番25号 2階（エレベーターはなく、階段で2階へ）
 - アクセス：地下鉄 大須観音駅・上前津駅・東別院駅から徒歩9分（送迎なし）
 - 作業の時間：平日10:00〜15:00（営業時間：平日9:00〜18:00）
-- お休み：土曜・日曜・祝日、年末年始（12月29日〜1月3日）
+- お休み：土曜・日曜・祝日、お盆休み、年末年始（12月29日〜1月3日）
 - 電話：080-6713-0233（見学・お問い合わせ）／FAX 052-750-6656
-- メール：goodnatureds.staff@gmail.com
+- メール：goodnatureds.staff@gmail.com（営業のご連絡はお断り）
 - 対象：障害の種別は問いません。通常の事業の実施地域は名古屋市全域。受給者証がまだの方もご相談ください
 
 ## お仕事と工賃
@@ -21,15 +21,21 @@
 
 ## 通い方
 - 週1日など、少ない日数からはじめられる。体調に合わせて休憩・早退ができ、休んだ日は振替出勤もできる
-- 食事の提供はない（お弁当を持参）
+- 食事の提供はない（お弁当を持参）。通う日は、1階のカフェで利用者割引が使える
 - 利用料は世帯の所得に応じて1か月の上限額が決まる（0円の方も多い）
 
 ## 運営
 - 株式会社good natured's（設立2025年6月2日・法人番号2180001167166）
+- 親会社：株式会社echinacea（1階の花屋 TAIYOFLOWERを運営）
+
+## 1階のお店（同じグループ）
+- 花屋 TAIYOFLOWER：ホームページ https://www.taiyoflower878.com/shop ／ Instagram https://www.instagram.com/taiyoflower878/
+- カフェ good natured's：Instagram https://www.instagram.com/good_natureds/
 
 ## ページ
 - お仕事と工賃：https://goodnatureds052.github.io/work/
 - ご利用の流れ・利用料：https://goodnatureds052.github.io/flow/
 - よくある質問：https://goodnatureds052.github.io/faq/
 - 相談支援専門員・関係機関の方へ：https://goodnatureds052.github.io/partners/
+- 配布用のチラシ（PDF・A4 2ページ。印刷して使える）：https://goodnatureds052.github.io/assets/pdf/goodnatureds-flyer.pdf
 - アクセス・事業所概要：https://goodnatureds052.github.io/access/
