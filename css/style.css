@@ -627,12 +627,11 @@ figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
 .hero-main::before{content:"";position:absolute;top:10px;left:10px;right:-8px;bottom:-10px;background:var(--mori-pale);border-radius:18px}
 .hero-main img{position:relative;display:block;width:100%;height:auto;border-radius:16px}
 .hero-sub{display:none}
-.hero-note{margin:14px 0 0;font-size:12px;line-height:1.6;color:var(--ink-sub)}
+.hero-note{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--ink-sub)}
 .hero-eyebrow{display:none}
 .hero-catch{margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:23px;line-height:1.5;letter-spacing:.04em;font-feature-settings:"palt"}
 .hero-catch em{font-style:normal;background:linear-gradient(transparent 62%,var(--shu-pale) 62%)}
 .hero-h1{margin:0 0 12px;font-size:14px;line-height:1.6;font-weight:700;color:var(--ink-sub)}
-.hero-lead{margin:16px 0 0;font-size:16px}
 .hero-badges{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-gap:8px}
 .hero-badges li{min-height:64px;padding:8px 12px;border-radius:14px;background:var(--card);box-shadow:var(--shadow-badge);line-height:1.35}
 .hero-badges small{display:block;font-size:11px;font-weight:700;color:var(--ink-sub)}
@@ -659,7 +658,8 @@ figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
   .hero-note{margin-top:20px;font-size:13px}
   .hero-text{display:flex;flex-direction:column}
   .hero-eyebrow{display:inline-block;align-self:flex-start;margin:0 0 14px;padding:4px 14px;border-radius:999px;background:var(--mori-pale);color:var(--mori);font-size:13px;font-weight:700;line-height:1.6}
-  .hero-catch{font-size:28px}
+  /* 「B型っぽくない作業場で、」を768pxの列（336px）で1行に収める。28pxだと2px足りず4行に割れる（12/8） */
+  .hero-catch{font-size:26px}
   .trust{padding:16px 24px}
   .trust dl{grid-template-columns:repeat(3,auto)}
   .trust dl>div:last-child{grid-column:auto}
@@ -682,11 +682,11 @@ figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
   .hero-sub figcaption{margin-top:4px;font-size:13px;line-height:1.5;color:var(--ink-sub)}
   .hero-photo-row .hero-note{margin:28px 0 0 20px}
   .hero-catch{font-size:40px}
-  .hero-lead{margin:10px 0 0}
-  .hero-badges{display:flex;margin-top:22px}
+  /* いいところ3つを足した分、ヒーローが伸びすぎないよう、バッジと電話ボタンの上を 22→16px・24→16px に詰めた（12/8。ノートPCの実際の表示域〈高さ約650px〉ではヒーローの電話ボタンは2画面目の頭。最初の画面の電話はヘッダーの電話ボタンが受け持つ） */
+  .hero-badges{display:flex;margin-top:16px}
   .hero-badges li{display:flex;flex-direction:column;align-items:center;justify-content:center;width:112px;height:112px;min-height:0;margin-right:12px;padding:0;border-radius:50%;text-align:center}
   .hero-badges b{font-size:18px;max-width:100px}
-  .hero-cta{display:flex;align-items:center;margin-top:24px}
+  .hero-cta{display:flex;align-items:center;margin-top:16px}
   .hero-cta .btn-tel{display:inline-block}
   .hero-cta .link-arrow{margin:-10px 0 -10px 20px}
   .trust{margin-top:32px;padding:16px 28px}
@@ -695,6 +695,64 @@ figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
   .trust dl>div{padding:0 22px;border-left:1px solid var(--line)}
   .trust dl>div:first-child{padding-left:0;border-left:0}
   .trust .link-arrow{margin:-10px 0}
+}
+
+/* 18-1b ヒーローの「いいところ3つ」（.hero-lead の代わり）と「1階のお店のInstagram」（2026-12-08） */
+/* いいところ3つ：左に丸いアイコン（淡い緑の地・森の緑の線・飾り）、右に太字の一言（17／18px）＋説明（15px・#5B4A40） */
+.hero-points{margin:16px 0 4px;padding:0;list-style:none}
+.hero-points li{position:relative;min-height:44px;padding-left:54px}
+.hero-points li + li{margin-top:12px}
+.hero-point-icon{position:absolute;top:2px;left:0;display:block;width:42px;height:42px;border-radius:50%;background:var(--mori-pale);color:var(--mori)}
+.hero-point-icon svg{display:block;width:24px;height:24px;margin:9px}
+.hero-point-head{display:block;font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.5;letter-spacing:.03em;color:var(--ink);font-feature-settings:"palt"}
+.hero-point-text{display:block;margin-top:2px;font-size:15px;line-height:1.7;letter-spacing:.03em;color:var(--ink-sub)}
+
+/* 1階のお店のInstagram（見学の前に、雰囲気をのぞく）：〜767は電話ボタンの下、768以上は写真の列の下。
+   カード＝#FFFDF9＋影（線は付けない＝6-4）・カード全体が1つのリンク・押せる高さ64px以上。
+   左に3:2の小さな写真（-300.jpg・切り抜かない＝8-10・飾りなので alt=""）、
+   右に「Instagramの印＋どのお店か」（13px・#5B4A40）と店名（17px・朱 #B9472E＋下線＝色だけに頼らずリンクに見せる＝8-8） */
+.hero-insta{margin-top:28px}
+.hero-insta-title{font-family:var(--font-display);font-size:16px;font-weight:700;line-height:1.6;letter-spacing:.03em;color:var(--ink);font-feature-settings:"palt"}
+.hero-insta-list{display:grid;grid-template-columns:minmax(0,1fr);grid-gap:10px;margin:10px 0 0;padding:0;list-style:none}
+/* 横に2枚並ぶ xl で、片方の文字が2行になってもカードの高さをそろえる（.next-list と同じ作り） */
+.hero-insta-list li{display:flex}
+.hero-insta-card{display:flex;flex:1 1 auto;align-items:center;min-height:64px;padding:8px 14px 8px 8px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
+.hero-insta-ph{display:block;flex:0 0 72px;width:72px;margin-right:12px}
+.hero-insta-ph img{display:block;width:100%;height:auto;border-radius:10px}
+.hero-insta-txt{display:block;flex:1 1 auto;min-width:0}
+.hero-insta-label{display:block;font-size:13px;font-weight:700;line-height:1.5;letter-spacing:.04em;color:var(--ink-sub)}
+.hero-insta-ig{display:inline-block;width:16px;height:16px;margin:-2px 5px 0 0;color:var(--mori);vertical-align:middle}
+.hero-insta-name{display:block;margin-top:2px;color:var(--shu-deep);font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.45;letter-spacing:.02em;text-decoration:underline;text-underline-offset:4px}
+.hero-insta-card:hover{color:var(--ink)}
+.hero-insta-card:hover .hero-insta-name{color:var(--shu-deeper)}
+.hero-insta-more{margin-top:14px}
+@media (min-width:768px){
+  /* 左＝文（2段ぶち抜き）、右＝写真（上の段の下ぞろえ）＋Instagram（下の段の上ぞろえ）。右の2つはくっついたまま、文の列の高さの真ん中に来る */
+  .hero-text{grid-column:1;grid-row:1 / 3}
+  .hero-photos{grid-column:2;grid-row:1;align-self:end}
+  .hero-insta{grid-column:2;grid-row:2;align-self:start;margin-top:24px}
+}
+@media (min-width:1024px){
+  .hero-point-head{font-size:18px}
+  /* 1024以上は一言も説明もそれぞれ1行に収まるので、いいところ3つの間を詰めて、ヒーローの文の列を短く保つ
+     （1180以上のバッジと電話ボタンの上の余白も 22→16px・24→16px に詰めた。表示域が1366×768まるごとあればヒーローの電話ボタンまで入るが、ノートPCの実際の表示域〈高さ約650px〉では2画面目の頭。最初の画面の電話はヘッダーが受け持つ） */
+  .hero-points{margin:10px 0 0}
+  .hero-points li + li{margin-top:6px}
+  .hero-point-text{line-height:1.6}
+}
+@media (min-width:1180px){
+  /* 写真の列が約540pxあるので、Instagramのカードは横に2枚 */
+  .hero-insta-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:12px}
+  /* xl はヒーローに2階の作業スペースの写真（.hero-sub）が出るので、2階へのリンクは出さない
+     （右の列を文の列より低く保つ＝文の列が下に押されず、電話ボタンが最初の画面に入る） */
+  .hero-insta-more{display:none}
+}
+@media print{
+  /* 写真とアイコンは出さない（Instagramは #people の文字リンクがURLつきで出る） */
+  .hero-insta,.hero-point-icon{display:none !important}
+  .hero-points li{padding-left:0}
+  /* 説明も黒で刷る（21章の印刷で li が黒になるので、それを受け継ぐ） */
+  .hero-point-text{color:inherit !important}
 }
 
 /* 18-2 はじめての方へ（#worry・淡い緑の帯）：不安カード4枚 基本1列・md 2列・lg 4列 */
