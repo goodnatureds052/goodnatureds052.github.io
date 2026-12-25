@@ -722,7 +722,9 @@ figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-sub)}
 .hero-insta-txt{display:block;flex:1 1 auto;min-width:0}
 .hero-insta-label{display:block;font-size:13px;font-weight:700;line-height:1.5;letter-spacing:.04em;color:var(--ink-sub)}
 .hero-insta-ig{display:inline-block;width:16px;height:16px;margin:-2px 5px 0 0;color:var(--mori);vertical-align:middle}
-.hero-insta-name{display:block;margin-top:2px;color:var(--shu-deep);font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.45;letter-spacing:.02em;text-decoration:underline;text-underline-offset:4px}
+.hero-insta-name{display:block;margin-top:2px;color:var(--shu-deep);font-size:15px;font-weight:700;line-height:1.45;letter-spacing:.01em;text-decoration:underline;text-underline-offset:4px}
+/* 12/25 店名の下に、探せるようにInstagramのIDを出す */
+.hero-insta-shop{display:block;margin-top:1px;font-family:var(--font-display);font-size:16px;font-weight:700;line-height:1.45;letter-spacing:.02em}
 .hero-insta-card:hover{color:var(--ink)}
 .hero-insta-card:hover .hero-insta-name{color:var(--shu-deeper)}
 .hero-insta-more{margin-top:14px}
